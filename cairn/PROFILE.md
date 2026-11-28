@@ -1,16 +1,13 @@
-# Toolchain profile: r-package
+# Profile
 
-The R-package toolchain: devtools/roxygen/testthat/pkgdown, CRAN release.
-Selected by `cairn-init` when a `DESCRIPTION` file is present.
+## Verify
 
-## verify
 Run by `/milestone-implement` (per task) and `/hotfix` (gate-lite):
 - After roxygen changes: `Rscript -e 'devtools::document()'`.
 - After code changes, before a task is checked off: `Rscript -e 'devtools::test()'` clean.
 - `/hotfix` gate-lite: `devtools::test()` clean; `devtools::document()` if
   roxygen changed; `devtools::check()` if anything structural was touched.
 
-## consistency-gate
 Toolchain checks `/milestone-review` runs *in addition to* the universal
 cairn-file checks (`cairn_validate`, coverage completeness, `cairn_impact`):
 - `devtools::document()` produces no diff, and emits no unresolved-link warning:
@@ -49,40 +46,12 @@ cairn-file checks (`cairn_validate`, coverage completeness, `cairn_impact`):
 - Branch protection (M105): `Rscript tools/check-branch-protection.R` exits clean —
   live rulesets vs committed `tools/branch-protection.json`; needs authenticated `gh` + `jsonlite`, and says so.
 
-## test-doctrine
-R-mechanical test expectations layered on the universal "What gets a test"
-rules in tracking-rules:
-- Tests are written for `testthat` edition 3 (3e).
-- Every exported function: happy path, every `cli_abort()` branch fired, R
-  edge cases — zero rows, `NA`, length-one, factor vs. character, empty strings.
-- New user-facing conditions use `cli::cli_abort()` / rlang, not assertthat.
-- Indirect by default: internal helpers (direct tests only for independent logic).
-- Never test print cosmetics beyond meaningful snapshots, trivial pass-throughs,
-  dependency behavior, or plots except `vdiffr` when the plot is the product.
-- The `covr` coverage NUMBER is a diagnostic, never a gate — no percentage
-  target. The coverage JOB's pass/fail does gate (the master coverage watch):
-  a red run means tests failed under instrumentation, not that coverage fell.
-- GitHub Actions CI began as the standard usethis pair and has since diverged.
-  `R-CMD-check.yaml` checks across platforms on a matrix `tools/ci-matrix.R`
-  computes per run (M93); `test-coverage.yaml` runs `covr` and uploads to
-  Codecov. Neither is stock — edit the files, not the usethis generators, which
-  would overwrite both. Codecov posts nothing on a PR either way (`codecov.yml`
-  sets `comment: false`, both statuses `informational: true`), and since M95 the
-  coverage workflow runs on push only, so its result reaches a PR by no route.
-  Give `.github/` an `.Rbuildignore` `^\.github$` entry so it stays out of the
-  built package.
-- Change governance renders here as: the dependency surface is DESCRIPTION
-  Imports/Suggests; a breaking-change deprecation cycle warns via `lifecycle`
-  (`deprecate_warn()`) before removal. The gates themselves — question-gate +
-  D-entry for dependencies, pre-1.0 waiver rule — are universal
-  (tracking-rules "Universal tracking rules").
-- Every newly exported object gets a `_pkgdown.yml` reference-index row in the same commit.
-- Every committed test fixture carries provenance, the R form of the Reproducibility hard-stop. It names the
-  source, the committed `data-raw/` generator that rebuilds the fixture, and any seed. A fixture with no
-  rerunnable origin states which of these was not kept, and its bytes are then its definition (D-070).
-  The repo picks the shape: a `provenance` attribute, `.rds`/`.rda` fields, or a header comment.
+## Changelog
 
-## release-walk
+Read by `/hotfix`, the release-walk, and the consistency-gate: **`NEWS.md`** (the R-package convention).
+
+## Release
+
 Followed by `/cairn-release` — a CRAN release walk (never self-submits):
 - Version decision (patch/minor/major) from NEWS.md; pre-1.0 conventions per DESIGN.md.
 - NEWS consolidation: retitle the dev heading to the version; group entries; prune noise.
@@ -104,21 +73,3 @@ Followed by `/cairn-release` — a CRAN release walk (never self-submits):
   submission step is not reached. Coverage limits: `tools/arm64/README.md`.
 - Handoff checklist (user runs): `devtools::submit_cran()`, confirm the CRAN
   email, then `usethis::use_github_release()` + `usethis::use_dev_version()`.
-
-## changelog
-Read by `/hotfix`, the release-walk, and the consistency-gate: **`NEWS.md`** (the R-package convention).
-
-## init-detection
-Recognized by `cairn-init` when a **`DESCRIPTION` file is present** at the repo
-root. Carries the `.Rbuildignore` `^cairn$` entry (keeps the tracking dir out
-of the built package).
-
-## greenfield-openers
-Language-specific opener `cairn-init` asks in a new/empty R package; the
-universal ones (CRAN intent, oracle verification) live in cairn-init's own layer.
-
-- **Compiled code?** Will the package include compiled code (Rcpp /
-  RcppArmadillo / C / C++ / Fortran)? Menu: **pure R** (reversible default) ·
-  Rcpp · RcppArmadillo. Compiled ⇒ `src/`, `LinkingTo`, a C/C++ toolchain, and
-  a compile on every check; adding it later is additive. Lands in DESIGN
-  Conventions ("compiled code via <pkg>"), informs `verify` / `test-doctrine`.
