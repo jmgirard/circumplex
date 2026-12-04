@@ -42,6 +42,14 @@ test_that("NA propagates from the missing wave onward", {
   )
 })
 
+test_that("a missing result is NA, never NaN, on every platform", {
+  # Arithmetic need not keep NA's payload (valgrind turns NA into NaN), so the
+  # result is normalized; a non-finite input exercises that path everywhere
+  expect_identical(angle_unwrap(c(10, Inf, 30)), c(10, NA_real_, NA_real_))
+  expect_identical(angle_unwrap(Inf), NA_real_)
+  expect_identical(angle_unwrap(c(10, NaN)), c(10, NA_real_))
+})
+
 test_that("angle_unwrap handles trivial lengths", {
   expect_identical(angle_unwrap(numeric(0)), numeric(0))
   expect_identical(angle_unwrap(90), 90)

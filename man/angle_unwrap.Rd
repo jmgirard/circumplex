@@ -32,7 +32,8 @@ Two conventions are pinned. An exact 180-degree step is directionally
 ambiguous; it is resolved as +180 (ascending), matching the package's
 contrast convention of reporting an exact half-turn as +180. A missing
 wave makes every subsequent step branch-ambiguous, so \code{NA} propagates from
-the missing wave onward rather than silently bridging the gap.
+the missing wave onward rather than silently bridging the gap. A
+non-finite wave (\code{Inf}, \code{NaN}) is treated as missing.
 
 Unwrapping assumes the sequence really does move by less than a half-turn
 between successive waves; when the truth moves faster than the sampling
