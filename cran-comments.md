@@ -13,7 +13,8 @@ for 2.1.0, where `NA` came back as `NaN` under valgrind.
 * local reproduction of the linux-arm64 additional check, 2026-12-04: Docker
   on Apple Silicon, `aarch64-unknown-linux-gnu`, R 4.6.1, OpenBLAS 0.3.33.
   `Status: OK` on this tarball.
-* win-builder, R-devel, 2026-12-04, on this tarball: PENDING
+* win-builder, R-devel on Windows (2026-11-17 r90926 ucrt), 2026-12-04, on
+  this tarball: `Status: OK`.
 * GitHub Actions: macOS/release, windows/release, ubuntu/devel,
   ubuntu/release, ubuntu/oldrel-1
 
