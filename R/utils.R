@@ -69,8 +69,8 @@ angle_dist <- function(x, y) {
 }
 
 # Report every missing value as NA_real_. Arithmetic need not preserve NA's
-# NaN payload (under valgrind NA comes back as NaN), and a non-finite input
-# yields NaN, so is.na() is the only reliable test for missingness.
+# NaN payload (under valgrind NA comes back as NaN), and a non-finite input can
+# yield NaN, so is.na() is the only reliable test for missingness.
 na_real <- function(x) {
   x[is.na(x)] <- NA_real_
   x
