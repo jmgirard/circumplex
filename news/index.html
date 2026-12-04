@@ -81,6 +81,11 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="circumplex-development-version">circumplex (development version)<a class="anchor" aria-label="anchor" href="#circumplex-development-version"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/angle_unwrap.html">angle_unwrap()</a></code> now reports a missing wave as <code>NA</code> on every platform; under some builds (such as valgrind) it could return <code>NaN</code> instead. A non-finite wave (<code>Inf</code>, <code>NaN</code>) is now also reported as <code>NA</code>.</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.1.0" id="circumplex-210">circumplex 2.1.0<a class="anchor" aria-label="anchor" href="#circumplex-210"></a></h2><p class="text-muted">CRAN release: 2026-10-30</p>

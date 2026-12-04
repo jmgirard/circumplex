@@ -133,7 +133,8 @@ branch (an input of 360 anchors at 0).</p>
 ambiguous; it is resolved as +180 (ascending), matching the package's
 contrast convention of reporting an exact half-turn as +180. A missing
 wave makes every subsequent step branch-ambiguous, so <code>NA</code> propagates from
-the missing wave onward rather than silently bridging the gap.</p>
+the missing wave onward rather than silently bridging the gap. A
+non-finite wave (<code>Inf</code>, <code>NaN</code>) is treated as missing.</p>
 <p>Unwrapping assumes the sequence really does move by less than a half-turn
 between successive waves; when the truth moves faster than the sampling
 (or persons occupy heterogeneous locations with no common branch), the

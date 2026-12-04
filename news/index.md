@@ -2,6 +2,13 @@
 
 ## circumplex (development version)
 
+### Bug fixes
+
+- [`angle_unwrap()`](http://circumplex.jmgirard.com/reference/angle_unwrap.md)
+  now reports a missing wave as `NA` on every platform; under some
+  builds (such as valgrind) it could return `NaN` instead. A non-finite
+  wave (`Inf`, `NaN`) is now also reported as `NA`.
+
 ## circumplex 2.1.0
 
 CRAN release: 2026-10-30
