@@ -1,6 +1,6 @@
 # Changelog
 
-## circumplex (development version)
+## circumplex 2.1.1
 
 ### Bug fixes
 
