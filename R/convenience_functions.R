@@ -65,7 +65,8 @@ poles <- function() {
 #' ambiguous; it is resolved as +180 (ascending), matching the package's
 #' contrast convention of reporting an exact half-turn as +180. A missing
 #' wave makes every subsequent step branch-ambiguous, so `NA` propagates from
-#' the missing wave onward rather than silently bridging the gap.
+#' the missing wave onward rather than silently bridging the gap. A
+#' non-finite wave (`Inf`, `NaN`) is treated as missing.
 #'
 #' Unwrapping assumes the sequence really does move by less than a half-turn
 #' between successive waves; when the truth moves faster than the sampling
@@ -91,7 +92,10 @@ angle_unwrap <- function(x) {
   n <- length(x)
   if (n == 0) return(numeric(0))
   w <- as.numeric(x) %% 360
-  if (n == 1) return(w)
+  # Arithmetic need not preserve NA's payload (under valgrind NA comes back
+  # as NaN), and a non-finite input wraps to NaN, so every missing result is
+  # reported as NA_real_
+  if (n == 1) return(na_real(w))
   # Shortest signed rotation between successive waves, computed directly in
   # degrees (same formula and half-turn remap as angle_dist(), which works in
   # radians; degree arithmetic keeps integer-degree fixtures bit-exact). An
@@ -101,7 +105,7 @@ angle_unwrap <- function(x) {
   # branch-ambiguous).
   d <- ((w[-1] - w[-n] + 180) %% 360) - 180
   d[!is.na(d) & d == -180] <- 180
-  cumsum(c(w[1], d))
+  na_real(cumsum(c(w[1], d)))
 }
 
 #' Angular displacements for quadrant circumplex scales

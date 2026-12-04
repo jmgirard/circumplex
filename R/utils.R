@@ -61,11 +61,19 @@ reshape_params <- function(v, suffix) {
 # half-turn (e.g. raw sign-flipped atan2 displacements, which are bit-exact
 # +/-pi). A true half-turn that upstream wrapping leaves 1-2 ulp off the atom is
 # not remapped and simply reports just inside the branch (e.g. -179.9999...deg,
-# which never rounds to -180) -- also correct. NA is preserved.
+# which never rounds to -180) -- also correct. A missing result is NA.
 angle_dist <- function(x, y) {
   d <- ((x - y + pi) %% (2 * pi)) - pi
   d[!is.na(d) & d == -pi] <- pi
-  d
+  na_real(d)
+}
+
+# Report every missing value as NA_real_. Arithmetic need not preserve NA's
+# NaN payload (under valgrind NA comes back as NaN), and a non-finite input can
+# yield NaN, so is.na() is the only reliable test for missingness.
+na_real <- function(x) {
+  x[is.na(x)] <- NA_real_
+  x
 }
 
 # Convert percent number to a formatted string ---------------------------------

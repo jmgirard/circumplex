@@ -62,6 +62,8 @@ test_that("angle_dist reports an exact half-turn as +pi, not -pi (F3)", {
                -2 * pi / 180)
   # NA propagates without erroring
   expect_identical(angle_dist(NA_real_, 0), NA_real_)
+  # A missing result is NA, never NaN (valgrind drops NA's payload)
+  expect_identical(angle_dist(c(Inf, 0.5), c(0, NaN)), c(NA_real_, NA_real_))
   # Vectorized input with one atom entry: only the atom is remapped
   out <- angle_dist(c(pi, 0.5), c(0, 0.2))
   expect_identical(out, c(pi, ((0.5 - 0.2 + pi) %% (2 * pi)) - pi))
