@@ -92,7 +92,7 @@ fit_structure()'s exploratory scale-level criteria."><meta property="og:image" c
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Reliability of the circumplex axes (Strack, Jacobs &amp; Grosse Holtforth, 2013)</h1>
-      <small class="dont-index">Source: <a href="https://github.com/jmgirard/circumplex/blob/master/R/axes_reliability.R" class="external-link"><code>R/axes_reliability.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/jmgirard/circumplex/blob/v2.1.1/R/axes_reliability.R" class="external-link"><code>R/axes_reliability.R</code></a></small>
       <div class="d-none name"><code>axes_reliability.Rd</code></div>
     </div>
 
@@ -656,6 +656,12 @@ analysis: Applications for developmental research</em> (pp. 399-419).</p>
 <span class="r-in"><span><span class="va">items</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">simulated_items</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">8</span>, each <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">axes_reliability</span><span class="op">(</span><span class="va">simulated_items</span>, items <span class="op">=</span> <span class="va">items</span>, angles <span class="op">=</span> <span class="fu"><a href="octants.html">octants</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> axes_reliability(): 500 complete case(s) used.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> lavaan NOTE:  </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>    The observed variables appear to be standardized (all variances are 1), </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>    but the correlation= argument was not specified. If the intention is to </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>    analyze a correlation structure, use correlation = TRUE. To analyze the </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>    standardized variables as ordinary (covariance) data (and to remove this </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>    note), set correlation = FALSE explicitly.</span>
 <span class="r-in"><span><span class="va">res</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Circumplex Axes Reliability (Strack, Jacobs &amp; Grosse Holtforth, 2013)</span>
@@ -731,6 +737,12 @@ analysis: Applications for developmental research</em> (pp. 399-419).</p>
 <span class="r-in"><span>  cormat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">simulated_items</span><span class="op">)</span>, items <span class="op">=</span> <span class="va">items</span>, angles <span class="op">=</span> <span class="fu"><a href="octants.html">octants</a></span><span class="op">(</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">simulated_items</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> lavaan NOTE:  </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>    The sample_cov argument appears to be a correlation matrix (all variances </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>    are 1), but the correlation= argument was not specified. If the intention </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>    is to analyze a correlation matrix, use correlation = TRUE. To analyze it </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>    as a covariance matrix (and to remove this note), set correlation = FALSE </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>    explicitly.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Circumplex Axes Reliability (Strack, Jacobs &amp; Grosse Holtforth, 2013)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Input:        correlation matrix</span>

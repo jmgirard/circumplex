@@ -2,6 +2,8 @@
 
 ## circumplex 2.1.1
 
+CRAN release: 2026-12-05
+
 ### Bug fixes
 
 - [`angle_unwrap()`](http://circumplex.jmgirard.com/reference/angle_unwrap.md)

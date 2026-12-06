@@ -603,6 +603,12 @@ data("simulated_items")
 items <- split(names(simulated_items), rep(1:8, each = 4))
 res <- axes_reliability(simulated_items, items = items, angles = octants())
 #> axes_reliability(): 500 complete case(s) used.
+#> lavaan NOTE:  
+#>    The observed variables appear to be standardized (all variances are 1), 
+#>    but the correlation= argument was not specified. If the intention is to 
+#>    analyze a correlation structure, use correlation = TRUE. To analyze the 
+#>    standardized variables as ordinary (covariance) data (and to remove this 
+#>    note), set correlation = FALSE explicitly.
 res
 #> 
 #> Circumplex Axes Reliability (Strack, Jacobs & Grosse Holtforth, 2013)
@@ -678,6 +684,12 @@ axes_reliability(
   cormat = cor(simulated_items), items = items, angles = octants(),
   n = nrow(simulated_items)
 )
+#> lavaan NOTE:  
+#>    The sample_cov argument appears to be a correlation matrix (all variances 
+#>    are 1), but the correlation= argument was not specified. If the intention 
+#>    is to analyze a correlation matrix, use correlation = TRUE. To analyze it 
+#>    as a covariance matrix (and to remove this note), set correlation = FALSE 
+#>    explicitly.
 #> 
 #> Circumplex Axes Reliability (Strack, Jacobs & Grosse Holtforth, 2013)
 #> Input:        correlation matrix
