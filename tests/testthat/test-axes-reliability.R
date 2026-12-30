@@ -3389,11 +3389,12 @@ test_that("axes_reliability() does not pass on lavaan's standardized-data note",
     ),
     character(0)
   )
-  holey <- simulated_items
-  holey[1:20, 1] <- NA
+  # Complete data: with values missing, a "fiml" fit never drew the note.
   expect_identical(
     foreign_messages(
-      axes_reliability(holey, items = items, angles = oct, missing = "fiml")
+      axes_reliability(
+        simulated_items, items = items, angles = oct, missing = "fiml"
+      )
     ),
     character(0)
   )
