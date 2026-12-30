@@ -323,6 +323,9 @@ axes_fits_zeta2 <- function(item_angle_deg, item_scale, item_block) {
 # fixes every latent covariance at 0; RR09 BC4). The model assumes unit-variance
 # items (the five components sum to 1, p. 4), so callers standardize the items
 # before fitting -- the paper fits the item *correlation* matrix (spec section 2).
+# `correlation = FALSE` is lavaan's default: the item variances are modeled as
+# ordinary parameters. Stating it stops lavaan (>= 0.7-4) from messaging that
+# the data look standardized.
 #
 # `...` forwards further lavaan arguments through the chokepoint. It exists for
 # one caller and one purpose (M65-D5): a `missing = "ml"` fit runs its OWN
@@ -337,16 +340,17 @@ axes_fit <- function(dat, items, angles_deg, item_block = NULL,
   sem_fit_cfa(
     syn, dat,
     estimator = estimator, se = se, missing = missing,
-    orthogonal = TRUE, ...
+    orthogonal = TRUE, correlation = FALSE, ...
   )
 }
 
-# The cormat sibling of axes_fit(): the same syntax and the same mandatory
-# `orthogonal = TRUE`, fit to a moment matrix instead of raw rows. It does NOT
-# route through sem_fit_cfa(), and deliberately so -- that chokepoint exists to
-# own the fiml/listwise `missing` translation and the multi-group group.label
-# ordering, and neither concept applies to a fit with no rows (the BC5
-# population oracle bypasses it for the same reason).
+# The cormat sibling of axes_fit(): the same syntax, the same mandatory
+# `orthogonal = TRUE` and the same stated `correlation = FALSE`, fit to a moment
+# matrix instead of raw rows. It does NOT route through sem_fit_cfa(), and
+# deliberately so -- that chokepoint exists to own the fiml/listwise `missing`
+# translation and the multi-group group.label ordering, and neither concept
+# applies to a fit with no rows (the BC5 population oracle bypasses it for the
+# same reason).
 #
 # `likelihood` is left at lavaan's default "normal", which rescales sample.cov
 # by (N-1)/N. That is not an oversight to correct but the very thing that makes
@@ -360,7 +364,7 @@ axes_fit_cormat <- function(R, items, angles_deg, n, item_block = NULL,
   lavaan::cfa(
     axes_syntax(items, angles_deg, item_block = item_block, start = start),
     sample.cov = R, sample.nobs = as.integer(n),
-    estimator = estimator, se = se, orthogonal = TRUE
+    estimator = estimator, se = se, orthogonal = TRUE, correlation = FALSE
   )
 }
 
