@@ -514,13 +514,13 @@ ssm_table(results2)
 <caption style="font-size: initial !important;">Mean-based Structural Summary Statistics with 95% CIs</caption>
  <thead>
   <tr>
-   <th style="text-align:left;"> Profile </th>
-   <th style="text-align:left;"> Elevation </th>
-   <th style="text-align:left;"> X.Value </th>
-   <th style="text-align:left;"> Y.Value </th>
-   <th style="text-align:left;"> Amplitude </th>
-   <th style="text-align:left;"> Displacement </th>
-   <th style="text-align:left;"> Fit </th>
+   <th scope="col" style="text-align:left;"> Profile </th>
+   <th scope="col" style="text-align:left;"> Elevation </th>
+   <th scope="col" style="text-align:left;"> X.Value </th>
+   <th scope="col" style="text-align:left;"> Y.Value </th>
+   <th scope="col" style="text-align:left;"> Amplitude </th>
+   <th scope="col" style="text-align:left;"> Displacement </th>
+   <th scope="col" style="text-align:left;"> Fit </th>
   </tr>
  </thead>
 <tbody>
@@ -602,13 +602,13 @@ ssm_table(results3)
 <caption style="font-size: initial !important;">Correlation-based Structural Summary Statistics with 95% CIs</caption>
  <thead>
   <tr>
-   <th style="text-align:left;"> Profile </th>
-   <th style="text-align:left;"> Elevation </th>
-   <th style="text-align:left;"> X.Value </th>
-   <th style="text-align:left;"> Y.Value </th>
-   <th style="text-align:left;"> Amplitude </th>
-   <th style="text-align:left;"> Displacement </th>
-   <th style="text-align:left;"> Fit </th>
+   <th scope="col" style="text-align:left;"> Profile </th>
+   <th scope="col" style="text-align:left;"> Elevation </th>
+   <th scope="col" style="text-align:left;"> X.Value </th>
+   <th scope="col" style="text-align:left;"> Y.Value </th>
+   <th scope="col" style="text-align:left;"> Amplitude </th>
+   <th scope="col" style="text-align:left;"> Displacement </th>
+   <th scope="col" style="text-align:left;"> Fit </th>
   </tr>
  </thead>
 <tbody>
