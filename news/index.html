@@ -81,6 +81,11 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="circumplex-development-version">circumplex (development version)<a class="anchor" aria-label="anchor" href="#circumplex-development-version"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/axes_reliability.html">axes_reliability()</a></code> no longer shows a <code>lavaan</code> note that the variables appear to be standardized. With <code>lavaan</code> 0.7-4, the note appeared on most calls, because the function always standardizes the items. Estimates do not change. Suggests now asks for <code>lavaan</code> (&gt;= 0.6-18); with earlier versions, <code><a href="../reference/axes_reliability.html">axes_reliability()</a></code> already gave an error on raw data.</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.1.1" id="circumplex-211">circumplex 2.1.1<a class="anchor" aria-label="anchor" href="#circumplex-211"></a></h2><p class="text-muted">CRAN release: 2026-12-05</p>

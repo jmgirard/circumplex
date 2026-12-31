@@ -2,6 +2,17 @@
 
 ## circumplex (development version)
 
+### Bug fixes
+
+- [`axes_reliability()`](http://circumplex.jmgirard.com/reference/axes_reliability.md)
+  no longer shows a `lavaan` note that the variables appear to be
+  standardized. With `lavaan` 0.7-4, the note appeared on most calls,
+  because the function always standardizes the items. Estimates do not
+  change. Suggests now asks for `lavaan` (\>= 0.6-18); with earlier
+  versions,
+  [`axes_reliability()`](http://circumplex.jmgirard.com/reference/axes_reliability.md)
+  already gave an error on raw data.
+
 ## circumplex 2.1.1
 
 CRAN release: 2026-12-05
