@@ -3357,3 +3357,45 @@ test_that("M110 AC1/AC2: every help-page calibration-domain figure names the coe
   expect_match(txt, "typical of published circumplex correlation matrices",
                fixed = TRUE)
 })
+
+test_that("axes_reliability() does not pass on lavaan's standardized-data note", {
+  skip_on_cran()
+  skip_if_not_installed("lavaan")
+  # lavaan (>= 0.7-4) messages when every variance is 1 and `correlation` was
+  # not given. The items are always standardized here, and a user cannot set
+  # that argument, so the note must not reach them on any path. The function's
+  # own messages open with its name; anything else came from lavaan.
+  data("simulated_items", package = "circumplex", envir = environment())
+  items <- split(names(simulated_items), rep(1:8, each = 4))
+  oct <- octants()
+  foreign_messages <- function(expr) {
+    grep("^axes_reliability\\(\\)", testthat::capture_messages(expr),
+      value = TRUE, invert = TRUE
+    )
+  }
+
+  expect_identical(
+    foreign_messages(
+      axes_reliability(simulated_items, items = items, angles = oct)
+    ),
+    character(0)
+  )
+  expect_identical(
+    foreign_messages(
+      axes_reliability(
+        cormat = stats::cor(simulated_items), items = items, angles = oct,
+        n = nrow(simulated_items)
+      )
+    ),
+    character(0)
+  )
+  # Complete data: with values missing, a "fiml" fit never drew the note.
+  expect_identical(
+    foreign_messages(
+      axes_reliability(
+        simulated_items, items = items, angles = oct, missing = "fiml"
+      )
+    ),
+    character(0)
+  )
+})
