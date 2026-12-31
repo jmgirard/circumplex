@@ -869,14 +869,10 @@ test_that("engine preconditions on user-supplied fits fail with actionable error
 
 test_that("a bootstrap-covariance fit meeting the mvn engine gets an advisory", {
   skip_on_cran()
-  skip_if_not_installed("lavaan")
-  # The advisory is keyed solely on the fit's recorded `se` option, so test it
-  # deterministically: fit with se = "standard" (fast, stable, real stored
-  # vcov) and relabel the stored option to "bootstrap". This exercises the
-  # exact advisory branch without invoking lavaan's small-sample bootstrap,
-  # which is environment-fragile for models built from generated syntax -- a
-  # degenerate resample surfaces (inside lavaan's own vcov recomputation) as an
-  # internal "model is NULL" error, unrelated to this advisory.
+  # On lavaan 0.7-3 and earlier, every bootstrap refit of this model fails
+  # inside lavaan ("model is NULL or not a valid type for it!"), leaving no
+  # covariance for the mvn engine to draw from.
+  skip_if_not_installed("lavaan", "0.7-4")
   a <- rep(0.7, 8)
   cc <- rep(0.75, 8)
   theta <- rep(0.4, 8)
@@ -890,8 +886,11 @@ test_that("a bootstrap-covariance fit meeting the mvn engine gets an advisory", 
   syn <- ssm_sem_syntax(
     scales = pop$scales, angles = oct, measures = pop$measures
   )
-  fit <- suppressWarnings(lavaan::cfa(syn, data = dat, se = "standard"))
-  fit@Options$se <- "bootstrap"
+  # Few draws keep this fast. lavaan warns that the resulting covariance is not
+  # positive definite, which does not affect the advisory.
+  fit <- suppressWarnings(
+    lavaan::cfa(syn, data = dat, se = "bootstrap", bootstrap = 20L)
+  )
   w <- testthat::capture_warnings(
     ssm_sem_parameters(
       fit,
